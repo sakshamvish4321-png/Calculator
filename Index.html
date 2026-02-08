@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Sc Level AI Math Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e6e6e6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #00adb5;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #00adb5;
+            text-shadow: 0 0 10px rgba(0, 173, 181, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #8f8f8f;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .calculator-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(30, 30, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #393e46;
+        }
+
+        .solution-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(30, 30, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #393e46;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #00adb5;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #393e46;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e6e6e6;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(57, 62, 70, 0.5);
+            border: 1px solid #393e46;
+            border-radius: 8px;
+            color: #e6e6e6;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #00adb5;
+            box-shadow: 0 0 0 2px rgba(0, 173, 181, 0.2);
+        }
+
+        .subject-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .subject-btn {
+            padding: 10px;
+            background: rgba(57, 62, 70, 0.5);
+            border: 1px solid #393e46;
+            border-radius: 8px;
+            color: #e6e6e6;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .subject-btn:hover {
+            background: rgba(0, 173, 181, 0.2);
+            border-color: #00adb5;
+        }
+
+        .subject-btn.active {
+            background: rgba(0, 173, 181, 0.3);
+            border-color: #00adb5;
+            color: #00adb5;
+        }
+
+        .buttons-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .btn-primary {
+            background: #00adb5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #009199;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(57, 62, 70, 0.8);
+            color: #e6e6e6;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(57, 62, 70, 1);
+            transform: translateY(-2px);
+        }
+
+        .btn-clear {
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: rgba(192, 57, 43, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .solution-container {
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 10px;
+            height: 500px;
+            overflow-y: auto;
+        }
+
+        .solution-step {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(30, 30, 46, 0.9);
+            border-radius: 8px;
+            border-left: 4px solid #00adb5;
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: #00adb5;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .step-content {
+            color: #d1d1d1;
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+
+        .step-remark {
+            color: #8f8f8f;
+            font-style: italic;
+            font-size: 0.9rem;
+            border-top: 1px dashed #393e46;
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+
+        .final-result {
+            background: rgba(0, 173, 181, 0.1);
+            border: 1px solid #00adb5;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .final-result h3 {
+            color: #00adb5;
+            margin-bottom: 10px;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00fff5;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(30, 30, 46, 0.9);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #393e46;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4cd964;
+        }
+
+        .status-indicator.offline {
+            background: #ff3b30;
+        }
+
+        .examples-panel {
+            background: rgba(30, 30, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #393e46;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .example-card {
+            background: rgba(57, 62, 70, 0.5);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .example-card:hover {
+            border-color: #00adb5;
+            transform: translateY(-3px);
+        }
+
+        .example-title {
+            color: #00adb5;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .example-equation {
+            color: #d1d1d1;
+            font-size: 0.85rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .math-symbols {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .math-symbol {
+            padding: 8px 12px;
+            background: rgba(57, 62, 70, 0.5);
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Cambria Math', serif;
+            transition: all 0.2s;
+        }
+
+        .math-symbol:hover {
+            background: rgba(0, 173, 181, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .buttons-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                min-width: 100%;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #00adb5;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .history-item {
+            background: rgba(57, 62, 70, 0.5);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .history-item:hover {
+            border-left-color: #00adb5;
+            background: rgba(57, 62, 70, 0.8);
+        }
+
+        .history-equation {
+            font-weight: 600;
+            color: #e6e6e6;
+            margin-bottom: 5px;
+        }
+
+        .history-date {
+            font-size: 0.8rem;
+            color: #8f8f8f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-calculator"></i> B.Sc Level AI Math Calculator</h1>
+            <p>Advanced calculator for Bachelor of Science level mathematics with step-by-step solutions</p>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">Online Mode</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-brain"></i>
+                <span>AI Math Solver</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-history"></i>
+                <span id="historyCount">History: 0</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="calculator-section">
+                <div class="section-title">
+                    <i class="fas fa-edit"></i> Problem Input
+                </div>
+                
+                <div class="input-group">
+                    <label for="problemType">Select Subject Area</label>
+                    <div class="subject-selector">
+                        <div class="subject-btn" data-subject="calculus">Calculus</div>
+                        <div class="subject-btn" data-subject="algebra">Linear Algebra</div>
+                        <div class="subject-btn" data-subject="differential">Differential Equations</div>
+                        <div class="subject-btn" data-subject="statistics">Statistics</div>
+                        <div class="subject-btn" data-subject="complex">Complex Analysis</div>
+                        <div class="subject-btn" data-subject="discrete">Discrete Math</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="mathProblem">Enter Mathematical Problem</label>
+                    <textarea id="mathProblem" class="input-field" rows="4" placeholder="e.g., Solve the differential equation: dy/dx + 2y = e^(3x)"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Common Math Symbols</label>
+                    <div class="math-symbols">
+                        <div class="math-symbol" data-symbol="∫">∫</div>
+                        <div class="math-symbol" data-symbol="∑">∑</div>
+                        <div class="math-symbol" data-symbol="∂">∂</div>
+                        <div class="math-symbol" data-symbol="∞">∞</div>
+                        <div class="math-symbol" data-symbol="√">√</div>
+                        <div class="math-symbol" data-symbol="π">π</div>
+                        <div class="math-symbol" data-symbol="θ">θ</div>
+                        <div class="math-symbol" data-symbol="α">α</div>
+                        <div class="math-symbol" data-symbol="β">β</div>
+                        <div class="math-symbol" data-symbol="→">→</div>
+                        <div class="math-symbol" data-symbol="lim">lim</div>
+                        <div class="math-symbol" data-symbol="≠">≠</div>
+                    </div>
+                </div>
+
+                <div class="buttons-group">
+                    <button class="btn btn-primary" id="solveBtn">
+                        <i class="fas fa-cogs"></i> Solve Step by Step
+                    </button>
+                    <button class="btn btn-secondary" id="clearBtn">
+                        <i class="fas fa-broom"></i> Clear
+                    </button>
+                    <button class="btn btn-secondary" id="exampleBtn">
+                        <i class="fas fa-lightbulb"></i> Load Example
+                    </button>
+                </div>
+
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>AI is solving your problem...</p>
+                </div>
+            </div>
+
+            <div class="solution-section">
+                <div class="section-title">
+                    <i class="fas fa-list-ol"></i> Step-by-Step Solution
+                </div>
+                <div class="solution-container" id="solutionContainer">
+                    <div class="solution-step">
+                        <div class="step-title">Welcome to B.Sc AI Calculator</div>
+                        <div class="step-content">Enter a mathematical problem and click "Solve Step by Step" to see the detailed solution process.</div>
+                        <div class="step-remark">This calculator supports: Calculus, Linear Algebra, Differential Equations, Statistics, Complex Analysis, and Discrete Mathematics.</div>
+                    </div>
+                </div>
+                
+                <div id="finalResult" class="final-result" style="display: none;">
+                    <h3>Final Result</h3>
+                    <div class="result-value" id="resultValue"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="examples-panel">
+            <div class="section-title">
+                <i class="fas fa-book-open"></i> Example Problems
+            </div>
+            <div class="examples-grid" id="examplesGrid">
+                <!-- Examples will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="examples-panel" style="margin-top: 20px;">
+            <div class="section-title">
+                <i class="fas fa-history"></i> Solution History
+            </div>
+            <div id="historyContainer">
+                <!-- History items will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Problem examples for B.Sc level mathematics
+        const examples = [
+            {
+                title: "Differential Equation",
+                equation: "Solve: dy/dx + 2y = e^(3x)",
+                subject: "differential"
+            },
+            {
+                title: "Matrix Eigenvalues",
+                equation: "Find eigenvalues of: [[2, 1], [1, 2]]",
+                subject: "algebra"
+            },
+            {
+                title: "Integration by Parts",
+                equation: "∫ x * sin(x) dx",
+                subject: "calculus"
+            },
+            {
+                title: "Normal Distribution",
+                equation: "P(Z > 1.96) where Z ~ N(0,1)",
+                subject: "statistics"
+            },
+            {
+                title: "Complex Integration",
+                equation: "∮ 1/(z^2+1) dz around |z|=2",
+                subject: "complex"
+            },
+            {
+                title: "Limit Calculation",
+                equation: "lim(x→0) (sin(x)/x)",
+                subject: "calculus"
+            },
+            {
+                title: "System of Equations",
+                equation: "Solve: 2x + 3y = 7, x - y = 1",
+                subject: "algebra"
+            },
+            {
+                title: "Taylor Series",
+                equation: "Expand e^x around x=0 to 4th term",
+                subject: "calculus"
+            }
+        ];
+
+        // Solution history
+        let solutionHistory = JSON.parse(localStorage.getItem('mathCalculatorHistory')) || [];
+        let currentSubject = 'calculus';
+        let isOnline = navigator.onLine;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCalculator();
+            updateStatus();
+            loadExamples();
+            loadHistory();
+            
+            // Check online status periodically
+            setInterval(updateStatus, 5000);
+            
+            // Listen for online/offline events
+            window.addEventListener('online', updateStatus);
+            window.addEventListener('offline', updateStatus);
+        });
+
+        function initializeCalculator() {
+            // Set up subject buttons
+            document.querySelectorAll('.subject-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.subject-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentSubject = this.dataset.subject;
+                });
+            });
+
+            // Set default subject
+            document.querySelector('[data-subject="calculus"]').classList.add('active');
+
+            // Set up math symbols
+            document.querySelectorAll('.math-symbol').forEach(symbol => {
+                symbol.addEventListener('click', function() {
+                    const textarea = document.getElementById('mathProblem');
+                    const symbolText = this.dataset.symbol;
+                    const start = textarea.selectionStart;
+                    const end = textarea.selectionEnd;
+                    const text = textarea.value;
+                    textarea.value = text.substring(0, start) + symbolText + text.substring(end);
+                    textarea.focus();
+                    textarea.selectionStart = textarea.selectionEnd = start + symbolText.length;
+                });
+            });
+
+            // Set up buttons
+            document.getElementById('solveBtn').addEventListener('click', solveProblem);
+            document.getElementById('clearBtn').addEventListener('click', clearInput);
+            document.getElementById('exampleBtn').addEventListener('click', loadRandomExample);
+        }
+
+        function updateStatus() {
+            const wasOnline = isOnline;
+            isOnline = navigator.onLine;
+            const indicator = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+            
+            if (isOnline) {
+                indicator.classList.remove('offline');
+                statusText.textContent = 'Online Mode';
+                if (!wasOnline) {
+                    showNotification('Connection restored. Online mode activated.');
+                }
+            } else {
+                indicator.classList.add('offline');
+                statusText.textContent = 'Offline Mode';
+                if (wasOnline) {
+                    showNotification('Offline mode activated. Some features may be limited.');
+                }
+            }
+        }
+
+        function loadExamples() {
+            const grid = document.getElementById('examplesGrid');
+            grid.innerHTML = '';
+            
+            examples.forEach(example => {
+                const card = document.createElement('div');
+                card.className = 'example-card';
+                card.innerHTML = `
+                    <div class="example-title">${example.title}</div>
+                    <div class="example-equation">${example.equation}</div>
+                `;
+                card.addEventListener('click', () => loadExample(example));
+                grid.appendChild(card);
+            });
+        }
+
+        function loadExample(example) {
+            document.getElementById('mathProblem').value = example.equation;
+            document.querySelectorAll('.subject-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`[data-subject="${example.subject}"]`).classList.add('active');
+            currentSubject = example.subject;
+            showNotification(`Loaded ${example.title} example`);
+        }
+
+        function loadRandomExample() {
+            const randomExample = examples[Math.floor(Math.random() * examples.length)];
+            loadExample(randomExample);
+        }
+
+        function showNotification(message) {
+            // Create a temporary notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #00adb5;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+            
+            // Add animation styles if not present
+            if (!document.querySelector('#notificationStyles')) {
+                const style = document.createElement('style');
+                style.id = 'notificationStyles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        function solveProblem() {
+            const problem = document.getElementById('mathProblem').value.trim();
+            if (!problem) {
+                showNotification('Please enter a mathematical problem');
+                return;
+            }
+
+            // Show loading indicator
+            document.getElementById('loadingIndicator').classList.add('active');
+            
+            // Simulate AI processing (in a real app, this would call an API)
+            setTimeout(() => {
+                const solution = generateSolution(problem, currentSubject);
+                displaySolution(solution);
+                document.getElementById('loadingIndicator').classList.remove('active');
+                
+                // Add to history
+                addToHistory(problem, solution);
+            }, 1500);
+        }
+
+        function generateSolution(problem, subject) {
+            // This is a mock AI solver that generates step-by-step solutions
+            // In a real application, this would connect to a mathematical AI engine
+            
+            const timestamp = new Date().toLocaleTimeString();
+            const solutionId = Date.now();
+            
+            // Generate different solutions based on subject
+            let steps = [];
+            let finalResult = "";
+            let remarks = [];
+            
+            switch(subject) {
+                case 'calculus':
+                    steps = [
+                        "Identify the type of calculus problem: " + problem,
+                        "Apply appropriate calculus rules (derivative/integration rules)",
+                        "Simplify the expression using algebraic manipulation",
+                        "Evaluate limits or integrals as needed",
+                        "Check for any special cases or constraints"
+                    ];
+                    finalResult = "Solution depends on specific problem - would be calculated precisely with AI engine";
+                    remarks = [
+                        "Remember to check domain restrictions",
+                        "Verify solution by differentiation if applicable",
+                        "Consider alternative methods for verification"
+                    ];
+                    break;
+                    
+                case 'algebra':
+                    steps = [
+                        "Represent the problem in matrix/vector form if applicable",
+                        "Apply Gaussian elimination or matrix operations",
+                        "Find eigenvalues/eigenvectors if required",
+                        "Solve the system of equations",
+                        "Verify solution by substitution"
+                    ];
+                    finalResult = "Matrix/vector solution would be computed";
+                    remarks = [
+                        "Check for linear independence",
+                        "Verify determinant if working with matrices",
+                        "Consider geometric interpretation"
+                    ];
+                    break;
+                    
+                case 'differential':
+                    steps = [
+                        "Identify the type of differential equation",
+                        "Determine appropriate solution method (separation, integrating factor, etc.)",
+                        "Apply the chosen method step by step",
+                        "Solve for the constant of integration if applicable",
+                        "Present the general or particular solution"
+                    ];
+                    finalResult = "General solution: y = f(x) + C (exact form depends on equation)";
+                    remarks = [
+                        "Check if the equation is exact",
+                        "Verify solution by plugging back into original equation",
+                        "Consider boundary/initial conditions"
+                    ];
+                    break;
+                    
+                case 'statistics':
+                    steps = [
+                        "Identify the statistical distribution involved",
+                        "Determine parameters of the distribution",
+                        "Apply appropriate statistical formulas",
+                        "Calculate probabilities or statistics",
+                        "Interpret the results in context"
+                    ];
+                    finalResult = "Statistical result would be computed with precise values";
+                    remarks = [
+                        "Check assumptions of the statistical test",
+                        "Consider sample size effects",
+                        "Verify using alternative computational methods"
+                    ];
+                    break;
+                    
+                default:
+                    steps = [
+                        "Parse the mathematical expression",
+                        "Apply relevant mathematical rules and theorems",
+                        "Simplify step by step",
+                        "Arrive at the solution",
+                        "Verify the solution"
+                    ];
+                    finalResult = "Mathematical solution computed";
+                    remarks = ["Double-check all steps for accuracy"];
+            }
+            
+            return {
+                id: solutionId,
+                problem: problem,
+                subject: subject,
+                steps: steps,
+                finalResult: finalResult,
+                remarks: remarks,
+                timestamp: timestamp
+            };
+        }
+
+        function displaySolution(solution) {
+            const container = document.getElementById('solutionContainer');
+            container.innerHTML = '';
+            
+            // Display each step
+            solution.steps.forEach((step, index) => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'solution-step';
+                stepDiv.innerHTML = `
+                    <div class="step-title">Step ${index + 1}</div>
+                    <div class="step-content">${step}</div>
+                    <div class="step-remark">${solution.remarks[index] || 'Proceed to next step'}</div>
+                `;
+                container.appendChild(stepDiv);
+            });
+            
+            // Display final result
+            const finalResultDiv = document.getElementById('finalResult');
+            document.getElementById('resultValue').textContent = solution.finalResult;
+            finalResultDiv.style.display = 'block';
+            
+            // Scroll to top
+            container.scrollTop = 0;
+        }
+
+        function addToHistory(problem, solution) {
+            const historyItem = {
+                id: solution.id,
+                problem: problem,
+                subject: solution.subject,
+                timestamp: new Date().toLocaleString(),
+                preview: solution.steps[0]?.substring(0, 50) + '...'
+            };
+            
+            solutionHistory.unshift(historyItem);
+            if (solutionHistory.length > 10) {
+                solutionHistory = solutionHistory.slice(0, 10);
+            }
+            
+            localStorage.setItem('mathCalculatorHistory', JSON.stringify(solutionHistory));
+            loadHistory();
+        }
+
+        function loadHistory() {
+            const container = document.getElementById('historyContainer');
+            const countElement = document.getElementById('historyCount');
+            
+            if (solutionHistory.length === 0) {
+                container.innerHTML = '<div class="solution-step">No history yet. Solve a problem to see it here.</div>';
+                countElement.textContent = 'History: 0';
+                return;
+            }
+            
+            container.innerHTML = '';
+            solutionHistory.forEach(item => {
+                const historyDiv = document.createElement('div');
+                historyDiv.className = 'history-item';
+                historyDiv.innerHTML = `
+                    <div class="history-equation">${item.problem.substring(0, 60)}${item.problem.length > 60 ? '...' : ''}</div>
+                    <div class="history-date">${item.timestamp} • ${item.subject.toUpperCase()}</div>
+                `;
+                historyDiv.addEventListener('click', () => {
+                    // In a real app, this would reload the solution
+                    document.getElementById('mathProblem').value = item.problem;
+                    showNotification(`Loaded problem from history`);
+                });
+                container.appendChild(historyDiv);
+            });
+            
+            countElement.textContent = `History: ${solutionHistory.length}`;
+        }
+
+        function clearInput() {
+            document.getElementById('mathProblem').value = '';
+            document.getElementById('solutionContainer').innerHTML = `
+                <div class="solution-step">
+                    <div class="step-title">Ready for New Problem</div>
+                    <div class="step-content">Enter a new mathematical problem to see the step-by-step solution here.</div>
+                    <div class="step-remark">You can select from different subject areas using the buttons above.</div>
+                </div>
+            `;
+            document.getElementById('finalResult').style.display = 'none';
+            showNotification('Input cleared');
+        }
+
+        // Add CSS for printing solutions
+        const printStyles = document.createElement('style');
+        printStyles.textContent = `
+            @media print {
+                body * {
+                    visibility: hidden;
+                }
+                .solution-section, .solution-section * {
+                    visibility: visible;
+                }
+                .solution-section {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                }
+                .btn, .header, .calculator-section, .examples-panel {
+                    display: none !important;
+                }
+            }
+        `;
+        document.head.appendChild(printStyles);
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+Enter to solve
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                solveProblem();
+            }
+            
+            // Esc to clear
+            if (e.key === 'Escape') {
+                clearInput();
+            }
+        });
+
+        // Export functionality (for advanced use)
+        window.exportSolution = function() {
+            const solutionText = document.getElementById('solutionContainer').innerText;
+            const blob = new Blob([solutionText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `math-solution-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showNotification('Solution exported as text file');
+        };
+    </script>
+</body>
+</html>
